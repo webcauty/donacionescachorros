@@ -10,8 +10,7 @@
     <link rel="shortcut icon" type="image/png" href="https://i.ibb.co/VcLwMVd9/file-000000006c5c720ebd4a1fce54bb8627.png" />
 
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         /* ====== RESET Y BASE ====== */
         * {
@@ -30,7 +29,7 @@
             line-height: 1.6;
         }
 
-        /* ====== LOADER CON BARRA DE PROGRESO (oculto por defecto) ====== */
+        /* ====== LOADER CON BARRA DE PROGRESO ====== */
         #loaderOverlay {
             position: fixed;
             top: 0;
@@ -184,6 +183,215 @@
             transition: all 0.3s ease;
         }
 
+        /* ====== HEADER CON AUTENTICACIÓN ====== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            position: relative;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .menu-toggle {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1.8rem;
+            padding: 6px 14px 8px;
+            border-radius: 30px;
+            cursor: pointer;
+            line-height: 1;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ====== BOTONES DE AUTENTICACIÓN MEJORADOS ====== */
+        .btn-auth-header {
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            white-space: nowrap;
+        }
+
+        .btn-auth-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            transform: rotate(25deg);
+        }
+
+        .btn-auth-header:hover::before {
+            opacity: 1;
+        }
+
+        .btn-auth-header .avatar {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-auth-header:hover .avatar {
+            transform: scale(1.3) rotate(-10deg);
+        }
+
+        .btn-auth-header.login-btn {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: #fff;
+        }
+
+        .btn-auth-header.login-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(33, 147, 176, 0.5);
+        }
+
+        .btn-auth-header.register-btn {
+            background: linear-gradient(135deg, #f9d976, #f39c12);
+            color: #0b0e14;
+        }
+
+        .btn-auth-header.register-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+        }
+
+        .btn-auth-header.logout-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+        }
+
+        .btn-auth-header.logout-btn:hover {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: rgba(255, 107, 107, 0.4);
+            transform: scale(1.05);
+        }
+
+        .user-name-display {
+            font-weight: 700;
+            color: #f9d976;
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* ====== BOTÓN COMPARTIR MEJORADO ====== */
+        .btn-share-header {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            background: linear-gradient(135deg, #ff6b9d, #c44dff, #6b5ce7);
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(196, 77, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .btn-share-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            transform: rotate(25deg);
+        }
+
+        .btn-share-header:hover::before {
+            opacity: 1;
+        }
+
+        .btn-share-header:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 30px rgba(196, 77, 255, 0.5);
+        }
+
+        .btn-share-header .share-icon {
+            font-size: 1.3rem;
+            animation: bounceIcon 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceIcon {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            25% {
+                transform: translateY(-4px) scale(1.15);
+            }
+            50% {
+                transform: translateY(0) scale(1);
+            }
+            75% {
+                transform: translateY(-2px) scale(1.08);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
         /* ====== LOGO PRINCIPAL ====== */
         .logo-container {
             display: flex;
@@ -258,30 +466,6 @@
             margin-bottom: 20px;
             font-size: 0.95rem;
             font-weight: 400;
-        }
-
-        /* ====== MENÚ HAMBURGUESA ====== */
-        .menu-toggle {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #fff;
-            font-size: 1.8rem;
-            padding: 6px 14px 8px;
-            border-radius: 30px;
-            cursor: pointer;
-            line-height: 1;
-            transition: all 0.25s ease;
-            z-index: 10;
-            backdrop-filter: blur(4px);
-        }
-
-        .menu-toggle:hover {
-            background: rgba(255, 255, 255, 0.12);
-            transform: scale(1.05);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
         }
 
         /* ====== MENÚ OVERLAY ====== */
@@ -435,23 +619,38 @@
             box-shadow: 0 4px 24px rgba(231, 76, 60, 0.35);
         }
 
-        /* ====== FORMULARIO DE AUTENTICACIÓN CON PESTAÑAS ====== */
-        .auth-tabs {
+        /* ====== MODAL DE AUTENTICACIÓN (SweetAlert) ====== */
+        .swal2-popup.auth-modal {
+            background: #1a1f2a;
+            border-radius: 36px;
+            padding: 0;
+        }
+
+        .swal2-popup.auth-modal .swal2-html-container {
+            padding: 0;
+            margin: 0;
+        }
+
+        .auth-modal-content {
+            padding: 24px 20px 20px;
+        }
+
+        .auth-modal-content .auth-tabs {
             display: flex;
             gap: 0;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             border-radius: 40px;
             overflow: hidden;
             border: 1px solid rgba(255, 255, 255, 0.06);
             background: rgba(255, 255, 255, 0.03);
         }
 
-        .auth-tab {
+        .auth-modal-content .auth-tab {
             flex: 1;
-            padding: 14px 10px;
+            padding: 12px 10px;
             text-align: center;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             transition: all 0.3s ease;
             background: transparent;
@@ -461,25 +660,25 @@
             letter-spacing: 0.5px;
         }
 
-        .auth-tab.active {
+        .auth-modal-content .auth-tab.active {
             background: rgba(249, 217, 118, 0.12);
             color: #f9d976;
             box-shadow: inset 0 -3px 0 #f9d976;
         }
 
-        .auth-tab:hover:not(.active) {
+        .auth-modal-content .auth-tab:hover:not(.active) {
             background: rgba(255, 255, 255, 0.05);
             color: #ccc;
         }
 
-        #authForm {
+        .auth-modal-content .auth-form {
             display: flex;
             flex-direction: column;
             gap: 14px;
             margin-bottom: 14px;
         }
 
-        #authForm .form-title {
+        .auth-modal-content .form-title {
             font-size: 1.2rem;
             font-weight: 700;
             color: #f9d976;
@@ -487,12 +686,7 @@
             margin-bottom: 4px;
         }
 
-        input.lowercase-input {
-            text-transform: lowercase;
-        }
-
-        input[type="text"],
-        input[type="email"] {
+        .auth-modal-content input.lowercase-input {
             width: 100%;
             padding: 16px 20px;
             border-radius: 40px;
@@ -503,25 +697,16 @@
             font-family: 'Quicksand', sans-serif;
             outline: none;
             transition: all 0.25s ease;
+            text-transform: lowercase;
         }
 
-        input:focus {
+        .auth-modal-content input:focus {
             border-color: #f39c12;
             background: rgba(255, 255, 255, 0.07);
             box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
         }
 
-        input:user-invalid {
-            border-color: #e74c3c;
-            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.15);
-        }
-
-        input:user-valid {
-            border-color: #2ecc71;
-            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.10);
-        }
-
-        .btn-auth-action {
+        .auth-modal-content .btn-auth-action {
             width: 100%;
             padding: 16px;
             border-radius: 40px;
@@ -533,129 +718,62 @@
             font-family: 'Quicksand', sans-serif;
         }
 
-        .btn-auth-action:hover {
+        .auth-modal-content .btn-auth-action:hover {
             transform: scale(1.02);
         }
 
-        .btn-auth-action:active {
+        .auth-modal-content .btn-auth-action:active {
             transform: scale(0.98);
         }
 
-        .btn-auth-action.register {
+        .auth-modal-content .btn-auth-action.register {
             background: linear-gradient(135deg, #f9d976, #f39c12);
             color: #0b0e14;
             box-shadow: 0 4px 16px rgba(243, 156, 18, 0.25);
         }
 
-        .btn-auth-action.register:hover {
+        .auth-modal-content .btn-auth-action.register:hover {
             box-shadow: 0 6px 24px rgba(243, 156, 18, 0.4);
         }
 
-        .btn-auth-action.login {
+        .auth-modal-content .btn-auth-action.login {
             background: linear-gradient(135deg, #6dd5ed, #2193b0);
             color: #fff;
             box-shadow: 0 4px 16px rgba(33, 147, 176, 0.25);
         }
 
-        .btn-auth-action.login:hover {
+        .auth-modal-content .btn-auth-action.login:hover {
             box-shadow: 0 6px 24px rgba(33, 147, 176, 0.4);
         }
 
-        /* ====== BOTÓN COMPARTIR EN LOGIN (NATIVO) ====== */
-        .btn-compartir-login {
-            width: 100%;
-            padding: 16px 20px;
-            border-radius: 40px;
-            border: none;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            cursor: pointer;
-            background: linear-gradient(135deg, #ff6b9d, #c44dff, #6b5ce7);
-            background-size: 200% 200%;
-            animation: gradientShift 4s ease infinite;
-            color: #fff;
-            letter-spacing: 0.5px;
-            box-shadow: 0 6px 24px rgba(196, 77, 255, 0.35), 0 0 0 0 rgba(255, 107, 157, 0.5);
-            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin: 16px 0 14px;
-        }
-
-        .btn-compartir-login:hover {
-            transform: scale(1.04) translateY(-2px);
-            box-shadow: 0 10px 36px rgba(196, 77, 255, 0.5), 0 0 0 8px rgba(255, 107, 157, 0.08);
-            animation: gradientShift 2s ease infinite;
-        }
-
-        .btn-compartir-login:active {
-            transform: scale(0.97);
-        }
-
-        .btn-compartir-login .compartir-icono {
-            font-size: 1.6rem;
-            animation: bounceIcon 1.2s ease-in-out infinite;
-            flex-shrink: 0;
-        }
-
-        .btn-compartir-login .compartir-texto {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1.2;
-        }
-
-        .btn-compartir-login .compartir-texto .titulo {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .btn-compartir-login .compartir-texto .subtitulo {
-            font-size: 0.72rem;
-            font-weight: 400;
-            opacity: 0.85;
-        }
-
-        @keyframes gradientShift {
-            0% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-            100% {
-                background-position: 0% 50%;
-            }
-        }
-
-        @keyframes bounceIcon {
-            0%,
-            100% {
-                transform: translateY(0) scale(1);
-            }
-            25% {
-                transform: translateY(-6px) scale(1.15);
-            }
-            50% {
-                transform: translateY(0) scale(1);
-            }
-            75% {
-                transform: translateY(-3px) scale(1.08);
-            }
-        }
-
-        .status {
+        .auth-modal-content .status {
             font-size: 0.95rem;
             color: #bbb;
             margin-top: 14px;
             text-align: center;
         }
 
-        .hidden {
-            display: none !important;
+        .auth-modal-content .diagnostico {
+            font-size: 0.9rem;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-top: 14px;
+            display: none;
+            animation: fadeItem 0.3s ease-out;
+        }
+
+        .auth-modal-content .diagnostico.error {
+            background: rgba(231, 76, 60, 0.12);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+            display: block;
+        }
+
+        .auth-modal-content .diagnostico.success {
+            background: rgba(46, 204, 113, 0.10);
+            border: 1px solid rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            display: block;
         }
 
         /* ====== BARRA DE SALDO ====== */
@@ -701,6 +819,29 @@
             color: #999;
             margin-left: 8px;
             font-weight: 400;
+        }
+
+        .saldo-login-msg {
+            color: #aaa;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 40px;
+            background: rgba(249, 217, 118, 0.05);
+            border: 1px solid rgba(249, 217, 118, 0.08);
+            transition: 0.2s;
+        }
+
+        .saldo-login-msg:hover {
+            background: rgba(249, 217, 118, 0.1);
+            border-color: #f9d976;
+        }
+
+        .saldo-login-msg .icon {
+            font-size: 1.4rem;
         }
 
         /* ====== GRUPO DE BOTONES ====== */
@@ -1098,11 +1239,6 @@
             box-shadow: 0 4px 20px rgba(243, 156, 18, 0.35);
         }
 
-        /* ====== MODAL IMAGEN (ya no se usa) ====== */
-        .modal-img {
-            display: none;
-        }
-
         /* ====== DONACIONES ====== */
         .donaciones-section {
             margin-top: 32px;
@@ -1211,30 +1347,7 @@
             margin-top: 2px;
         }
 
-        /* ====== DIAGNÓSTICO ====== */
-        .diagnostico {
-            font-size: 0.9rem;
-            padding: 12px 16px;
-            border-radius: 16px;
-            margin-top: 14px;
-            display: none;
-            animation: fadeItem 0.3s ease-out;
-        }
-
-        .diagnostico.error {
-            background: rgba(231, 76, 60, 0.12);
-            border: 1px solid rgba(231, 76, 60, 0.2);
-            color: #e74c3c;
-            display: block;
-        }
-
-        .diagnostico.success {
-            background: rgba(46, 204, 113, 0.10);
-            border: 1px solid rgba(46, 204, 113, 0.15);
-            color: #2ecc71;
-            display: block;
-        }
-
+        /* ====== FOOTER ====== */
         .footer {
             margin-top: 28px;
             font-size: 0.75rem;
@@ -1490,11 +1603,32 @@
             .btn-group {
                 justify-content: center;
             }
-            .menu-toggle {
-                top: 14px;
-                left: 14px;
-                font-size: 1.4rem;
-                padding: 4px 12px 6px;
+            .header {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px 10px;
+            }
+            .header-left,
+            .header-right {
+                flex: 1 1 auto;
+                justify-content: flex-start;
+            }
+            .header-right {
+                justify-content: flex-end;
+            }
+            .btn-auth-header,
+            .btn-share-header {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+            }
+            .btn-share-header .share-icon {
+                font-size: 1.1rem;
+            }
+            .btn-auth-header .avatar {
+                font-size: 1rem;
+            }
+            .user-name-display {
+                max-width: 60px;
             }
             .whatsapp-float {
                 width: 54px;
@@ -1529,19 +1663,15 @@
                 padding: 12px 16px;
                 font-size: 0.85rem;
             }
-            .btn-compartir-login {
-                padding: 14px 16px;
-                font-size: 1rem;
+            .saldo-login-msg {
+                font-size: 0.8rem;
             }
-            .btn-compartir-login .compartir-texto .titulo {
-                font-size: 0.95rem;
+            .auth-modal-content {
+                padding: 16px 12px;
             }
-            .btn-compartir-login .compartir-texto .subtitulo {
-                font-size: 0.68rem;
-            }
-            .auth-tab {
-                font-size: 0.9rem;
-                padding: 12px 8px;
+            .auth-modal-content .auth-tab {
+                font-size: 0.85rem;
+                padding: 10px 6px;
             }
             .animal-info .desc {
                 font-size: 0.6rem;
@@ -1584,17 +1714,13 @@
                 padding: 6px 16px;
                 font-size: 0.9rem;
             }
-            .btn-compartir-login {
-                padding: 12px 14px;
+            .btn-auth-header,
+            .btn-share-header {
+                font-size: 0.7rem;
+                padding: 4px 10px;
             }
-            .btn-compartir-login .compartir-icono {
-                font-size: 1.3rem;
-            }
-            .btn-compartir-login .compartir-texto .titulo {
-                font-size: 0.9rem;
-            }
-            .btn-compartir-login .compartir-texto .subtitulo {
-                font-size: 0.65rem;
+            .btn-share-header .share-icon {
+                font-size: 1rem;
             }
             .animal-info .desc {
                 -webkit-line-clamp: 1;
@@ -1607,7 +1733,7 @@
 </head>
 <body>
 
-    <!-- ====== LOADER CON BARRA DE PROGRESO (oculto por defecto) ====== -->
+    <!-- ====== LOADER CON BARRA DE PROGRESO ====== -->
     <div id="loaderOverlay" class="hidden">
         <img src="https://i.ibb.co/VcLwMVd9/file-000000006c5c720ebd4a1fce54bb8627.png" alt="Peluditos Logo" class="loader-logo" loading="eager" />
         <div class="loader-text">🐾 Procesando...</div>
@@ -1622,7 +1748,32 @@
 
     <!-- ====== CONTENEDOR PRINCIPAL ====== -->
     <div class="container">
-        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+        <!-- HEADER con autenticación y compartir -->
+        <div class="header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+            </div>
+            <div class="header-right" id="headerRight">
+                <!-- Botón compartir (siempre visible) -->
+                <button class="btn-share-header" id="btnShareHeader" aria-label="Compartir esta causa">
+                    <span class="share-icon">📢</span> Compartir
+                </button>
+                <!-- Botones de autenticación (visibles cuando NO hay sesión) -->
+                <div id="authButtons" style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn-auth-header login-btn" id="btnOpenLoginModal">
+                        <span class="avatar">🔑</span> Iniciar sesión
+                    </button>
+                    <button class="btn-auth-header register-btn" id="btnOpenRegisterModal">
+                        <span class="avatar">📝</span> Registrarse
+                    </button>
+                </div>
+                <!-- Info de usuario (visible cuando hay sesión) -->
+                <div id="userInfo" style="display:none; align-items:center; gap:10px;">
+                    <span class="user-name-display" id="userNameDisplay"></span>
+                    <button class="btn-auth-header logout-btn" id="btnLogoutHeader">Cerrar</button>
+                </div>
+            </div>
+        </div>
 
         <!-- LOGO PRINCIPAL -->
         <div class="logo-container">
@@ -1631,66 +1782,51 @@
         </div>
         <p class="sub" id="priceDisplay">1 huesito = $1.000 COP</p>
 
-        <div id="authSection">
-            <!-- Pestañas -->
-            <div class="auth-tabs">
-                <button class="auth-tab active" id="tabRegister" data-mode="register">📝 Registrarse</button>
-                <button class="auth-tab" id="tabLogin" data-mode="login">🔑 Iniciar sesión</button>
-            </div>
-
-            <!-- Formulario dinámico -->
-            <form id="authForm" novalidate>
-                <div class="form-title" id="formTitle">📝 Crear cuenta</div>
-                <input type="text" id="authNombre" class="lowercase-input" placeholder="Tu nombre *" required aria-required="true" autocomplete="name" />
-                <input type="email" id="authEmail" class="lowercase-input" placeholder="Correo electrónico *" required aria-required="true" autocomplete="email" />
-                <button class="btn-auth-action register" id="btnAuthAction" type="button">📝 Registrarse</button>
-            </form>
-
-            <!-- BOTÓN COMPARTIR (NATIVO) -->
-            <button class="btn-compartir-login" id="btnCompartirLogin" aria-label="Compartir esta causa">
-                <span class="compartir-icono">📢</span>
-                <span class="compartir-texto">
-                    <span class="titulo">¡Comparte esta causa!</span>
-                    <span class="subtitulo">Usa el menú de tu dispositivo 💛</span>
-                </span>
-            </button>
-
-            <div class="status" id="authStatus">🔒 Ingresa tu nombre y correo</div>
-            <div id="diagnostico" class="diagnostico"></div>
-        </div>
-
-        <div id="mainSection" class="hidden">
-            <div class="saldo-bar">
-                <div class="saldo-label">
-                    <span class="huesito-icon">🦴</span>
-                    <span class="num" id="saldoUsuario">0</span>
-                    <span class="saldo-extra" id="saldoExtraLabel">tus créditos para donar</span>
+        <!-- ====== SECCIÓN PRINCIPAL SIEMPRE VISIBLE ====== -->
+        <div id="mainSection">
+            <!-- Saldo / Login prompt -->
+            <div class="saldo-bar" id="saldoBar">
+                <!-- Cuando hay sesión -->
+                <div id="saldoInfo" style="display:none; width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 16px;">
+                    <div class="saldo-label">
+                        <span class="huesito-icon">🦴</span>
+                        <span class="num" id="saldoUsuario">0</span>
+                        <span class="saldo-extra" id="saldoExtraLabel">tus créditos para donar</span>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn-comprar" id="btnComprar">➕ Comprar</button>
+                        <button class="btn-nequi-copy" id="btnNequiCopy" aria-label="Copiar número de cuenta Nequi Colombia para pagos">
+                            <span class="nequi-logo-css">N</span>
+                            <span class="nequi-info">
+                                <span class="label" id="nequiLabel">Cuenta de pago</span>
+                                <span class="subtitulo-nequi">Nequi Colombia</span>
+                            </span>
+                            <span class="num">3107926421</span>
+                            <span class="copy-icon">📋</span>
+                        </button>
+                        <button class="btn-zelle-copy" id="btnZelleCopy" aria-label="Copiar número de cuenta Zelle para pagos">
+                            <span class="zelle-logo-css">Z</span>
+                            <span class="zelle-info">
+                                <span class="label" id="zelleLabel">Cuenta de pago</span>
+                                <span class="subtitulo-zelle">Zelle (USA)</span>
+                            </span>
+                            <span class="num">2408390816</span>
+                            <span class="copy-icon">📋</span>
+                        </button>
+                        <button class="btn-refresh" id="btnRefresh">🔄 Actualizar</button>
+                        <button class="btn-logout" id="btnLogout">Cerrar</button>
+                    </div>
                 </div>
-                <div class="btn-group">
-                    <button class="btn-comprar" id="btnComprar">➕ Comprar</button>
-                    <button class="btn-nequi-copy" id="btnNequiCopy" aria-label="Copiar número de cuenta Nequi Colombia para pagos">
-                        <span class="nequi-logo-css">N</span>
-                        <span class="nequi-info">
-                            <span class="label" id="nequiLabel">Cuenta de pago</span>
-                            <span class="subtitulo-nequi">Nequi Colombia</span>
-                        </span>
-                        <span class="num">3107926421</span>
-                        <span class="copy-icon">📋</span>
+                <!-- Cuando NO hay sesión -->
+                <div id="saldoLoginPrompt" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; width:100%;">
+                    <span style="color:#aaa;">💛 Inicia sesión para ver tu saldo y donar</span>
+                    <button class="saldo-login-msg" id="btnSaldoLoginPrompt">
+                        <span class="icon">🔑</span> Iniciar sesión
                     </button>
-                    <button class="btn-zelle-copy" id="btnZelleCopy" aria-label="Copiar número de cuenta Zelle para pagos">
-                        <span class="zelle-logo-css">Z</span>
-                        <span class="zelle-info">
-                            <span class="label" id="zelleLabel">Cuenta de pago</span>
-                            <span class="subtitulo-zelle">Zelle (USA)</span>
-                        </span>
-                        <span class="num">2408390816</span>
-                        <span class="copy-icon">📋</span>
-                    </button>
-                    <button class="btn-refresh" id="btnRefresh">🔄 Actualizar</button>
-                    <button class="btn-logout" id="btnLogout">Cerrar</button>
                 </div>
             </div>
 
+            <!-- Categorías -->
             <div class="categoria-selector" role="tablist">
                 <button class="categoria-btn active" data-categoria="perros" id="catPerros" role="tab">🐕 Perros</button>
                 <button class="categoria-btn" data-categoria="gatos" id="catGatos" role="tab">🐈 Gatos</button>
@@ -1757,11 +1893,6 @@
             </ul>
             <button class="close-menu" id="closeMenu">✕ Cerrar</button>
         </div>
-    </div>
-
-    <!-- ====== MODAL IMAGEN (ya no se usa) ====== -->
-    <div class="modal-img" id="modalImg" onclick="this.classList.remove('active')">
-        <img id="modalImgSrc" src="" alt="Ampliar imagen" />
     </div>
 
     <script>
@@ -2031,6 +2162,10 @@
                 'login_error_email': '📧 Correo no registrado',
                 'login_error_name': '👤 Nombre incorrecto',
                 'welcome_back': '¡Bienvenido de nuevo, {name}! 🐾',
+                'login_prompt': '💛 Inicia sesión para ver tu saldo y donar',
+                'donate_login_title': '¡Hola amigo! 🐾',
+                'donate_login_message': 'Para donar a nuestros peluditos, necesitas <strong>registrarte</strong> o <strong>iniciar sesión</strong>.<br>Es rápido y gratis.<br><br>¡Únete a la causa y ayuda a cambiar vidas! 💛',
+                'donate_login_btn': 'Iniciar sesión / Registrarse',
             },
             'en': {
                 'app_title': '🐾 Help the Furry Ones',
@@ -2099,6 +2234,10 @@
                 'login_error_email': '📧 Email not registered',
                 'login_error_name': '👤 Incorrect name',
                 'welcome_back': 'Welcome back, {name}! 🐾',
+                'login_prompt': '💛 Log in to see your balance and donate',
+                'donate_login_title': 'Hey friend! 🐾',
+                'donate_login_message': 'To donate to our furry ones, you need to <strong>register</strong> or <strong>log in</strong>.<br>It\'s fast and free.<br><br>Join the cause and help change lives! 💛',
+                'donate_login_btn': 'Log in / Register',
             },
             'pt': {
                 'app_title': '🐾 Ajude os Peluditos',
@@ -2167,6 +2306,10 @@
                 'login_error_email': '📧 Email não registrado',
                 'login_error_name': '👤 Nome incorreto',
                 'welcome_back': 'Bem-vindo de volta, {name}! 🐾',
+                'login_prompt': '💛 Faça login para ver seu saldo e doar',
+                'donate_login_title': 'Olá amigo! 🐾',
+                'donate_login_message': 'Para doar aos nossos peluditos, você precisa <strong>registrar</strong> ou <strong>fazer login</strong>.<br>É rápido e grátis.<br><br>Junte-se à causa e ajude a mudar vidas! 💛',
+                'donate_login_btn': 'Entrar / Registrar',
             },
             'fr': {
                 'app_title': '🐾 Aidez les Peluditos',
@@ -2235,6 +2378,10 @@
                 'login_error_email': '📧 Email non enregistré',
                 'login_error_name': '👤 Nom incorrect',
                 'welcome_back': 'Bon retour, {name}! 🐾',
+                'login_prompt': '💛 Connectez-vous pour voir votre solde et donner',
+                'donate_login_title': 'Salut l\'ami! 🐾',
+                'donate_login_message': 'Pour donner à nos peluditos, vous devez vous <strong>inscrire</strong> ou vous <strong>connecter</strong>.<br>C\'est rapide et gratuit.<br><br>Rejoignez la cause et aidez à changer des vies! 💛',
+                'donate_login_btn': 'Se connecter / S\'inscrire',
             },
             'de': {
                 'app_title': '🐾 Helfen Sie den Peluditos',
@@ -2303,6 +2450,10 @@
                 'login_error_email': '📧 E-Mail nicht registriert',
                 'login_error_name': '👤 Falscher Name',
                 'welcome_back': 'Willkommen zurück, {name}! 🐾',
+                'login_prompt': '💛 Melden Sie sich an, um Ihr Guthaben zu sehen und zu spenden',
+                'donate_login_title': 'Hallo Freund! 🐾',
+                'donate_login_message': 'Um an unsere Peluditos zu spenden, müssen Sie sich <strong>registrieren</strong> oder <strong>anmelden</strong>.<br>Es ist schnell und kostenlos.<br><br>Schließen Sie sich der Sache an und helfen Sie, Leben zu verändern! 💛',
+                'donate_login_btn': 'Anmelden / Registrieren',
             },
             'it': {
                 'app_title': '🐾 Aiuta i Peluditos',
@@ -2371,6 +2522,10 @@
                 'login_error_email': '📧 Email non registrata',
                 'login_error_name': '👤 Nome errato',
                 'welcome_back': 'Bentornato, {name}! 🐾',
+                'login_prompt': '💛 Accedi per vedere il tuo saldo e donare',
+                'donate_login_title': 'Ciao amico! 🐾',
+                'donate_login_message': 'Per donare ai nostri peluditos, devi <strong>registrarti</strong> o <strong>accedere</strong>.<br>È veloce e gratuito.<br><br>Unisciti alla causa e aiuta a cambiare vite! 💛',
+                'donate_login_btn': 'Accedi / Registrati',
             },
             'zh': {
                 'app_title': '🐾 帮助毛孩子们',
@@ -2439,6 +2594,10 @@
                 'login_error_email': '📧 电子邮件未注册',
                 'login_error_name': '👤 名称不正确',
                 'welcome_back': '欢迎回来，{name}！ 🐾',
+                'login_prompt': '💛 登录以查看您的余额并捐赠',
+                'donate_login_title': '嘿朋友！ 🐾',
+                'donate_login_message': '要向我们的毛孩子捐赠，您需要 <strong>注册</strong> 或 <strong>登录</strong>。<br>快速且免费。<br><br>加入这项事业，帮助改变生命！ 💛',
+                'donate_login_btn': '登录 / 注册',
             },
             'ja': {
                 'app_title': '🐾 毛皮ちゃんを助けよう',
@@ -2507,6 +2666,10 @@
                 'login_error_email': '📧 メールアドレスが登録されていません',
                 'login_error_name': '👤 名前が間違っています',
                 'welcome_back': 'おかえりなさい、{name}！ 🐾',
+                'login_prompt': '💛 ログインして残高を確認し、寄付する',
+                'donate_login_title': 'やあ友よ！ 🐾',
+                'donate_login_message': '毛皮ちゃんに寄付するには、<strong>登録</strong>または<strong>ログイン</strong>が必要です。<br>簡単で無料です。<br><br>この活動に参加して、命を変える手助けをしましょう！ 💛',
+                'donate_login_btn': 'ログイン / 登録',
             }
         };
 
@@ -2518,7 +2681,7 @@
         let basePriceCOP = 1000;
 
         // ================================================================
-        //  DETECTAR PAÍS (sin bloquear, con timeout)
+        //  DETECTAR PAÍS
         // ================================================================
         async function detectarPais() {
             try {
@@ -2544,7 +2707,7 @@
         }
 
         // ================================================================
-        //  APLICAR LOCALIZACIÓN (incluye precios claros)
+        //  APLICAR LOCALIZACIÓN
         // ================================================================
         function aplicarLocalizacion() {
             const t = TRANSLATIONS[userLang] || TRANSLATIONS['en'];
@@ -2557,28 +2720,6 @@
             window.__isColombia = isColombia;
 
             document.querySelector('title').textContent = t.app_title;
-            document.getElementById('tabRegister').textContent = t.register_tab;
-            document.getElementById('tabLogin').textContent = t.login_tab;
-            document.getElementById('formTitle').textContent = (modoActual === 'register' ? t.form_title_register : t
-                .form_title_login);
-            document.getElementById('btnAuthAction').textContent = modoActual === 'register' ? t.btn_register : t.btn_login;
-            document.getElementById('authStatus').textContent = modoActual === 'register' ? t.auth_status_register : t
-                .auth_status_login;
-
-            // Precio claro según país
-            const priceDisplay = document.getElementById('priceDisplay');
-            if (isColombia) {
-                priceDisplay.textContent = `1 huesito = $1.000 COP`;
-            } else {
-                priceDisplay.textContent = `1 huesito = $1.00 USD`;
-            }
-
-            document.getElementById('btnComprar').textContent = t.buy_btn;
-            document.getElementById('btnRefresh').textContent = t.refresh_btn;
-            document.getElementById('btnLogout').textContent = t.logout_btn;
-            document.getElementById('saldoExtraLabel').textContent = t.saldo_extra;
-            document.getElementById('nequiLabel').textContent = t.nequi_label;
-            document.getElementById('zelleLabel').textContent = t.zelle_label;
 
             document.getElementById('catPerros').textContent = t.dogs;
             document.getElementById('catGatos').textContent = t.cats;
@@ -2593,15 +2734,21 @@
             document.getElementById('footerText').textContent = t.footer_text;
             document.getElementById('visitasLabel').textContent = t.visitas_label;
 
-            document.querySelector('.btn-compartir-login .compartir-texto .titulo').textContent = t.share_title;
-            document.querySelector('.btn-compartir-login .compartir-texto .subtitulo').textContent = t.share_sub;
+            const priceDisplay = document.getElementById('priceDisplay');
+            if (isColombia) {
+                priceDisplay.textContent = `1 huesito = $1.000 COP`;
+            } else {
+                priceDisplay.textContent = `1 huesito = $1.00 USD`;
+            }
+
+            document.querySelector('#saldoLoginPrompt span').textContent = t.login_prompt;
 
             window.__t = t;
             window.__symbol = symbol;
         }
 
         // ================================================================
-        //  IMÁGENES Y HISTORIAS (completas)
+        //  IMÁGENES Y HISTORIAS
         // ================================================================
         const IMAGENES_PERSONALIZADAS = {
             "perro-0": "https://i.ibb.co/tGf7zxM/images-q-tbn-ANd9-Gc-RTm5b-QEu-Z9hua-Pu-YPHu8i-LWrz-MB3m2c-Fterx0-Ph7-Jy0-A-s-10.jpg",
@@ -2829,22 +2976,12 @@
         // ================================================================
         //  UI Y ESTADO
         // ================================================================
-        const authSection = document.getElementById('authSection');
         const mainSection = document.getElementById('mainSection');
-        const authNombre = document.getElementById('authNombre');
-        const authEmail = document.getElementById('authEmail');
-        const btnAuthAction = document.getElementById('btnAuthAction');
-        const formTitle = document.getElementById('formTitle');
-        const tabRegister = document.getElementById('tabRegister');
-        const tabLogin = document.getElementById('tabLogin');
         const btnLogout = document.getElementById('btnLogout');
         const btnComprar = document.getElementById('btnComprar');
         const btnNequiCopy = document.getElementById('btnNequiCopy');
         const btnZelleCopy = document.getElementById('btnZelleCopy');
         const btnRefresh = document.getElementById('btnRefresh');
-        const btnCompartirLogin = document.getElementById('btnCompartirLogin');
-        const authStatus = document.getElementById('authStatus');
-        const diagnostico = document.getElementById('diagnostico');
         const saldoUsuario = document.getElementById('saldoUsuario');
         const animalesGrid = document.getElementById('animalesGrid');
         const catPerros = document.getElementById('catPerros');
@@ -2855,6 +2992,16 @@
         const totalDonacionesEl = document.getElementById('totalDonaciones');
         const totalHuesitosEl = document.getElementById('totalHuesitos');
         const topDonadorEl = document.getElementById('topDonador');
+        const saldoInfo = document.getElementById('saldoInfo');
+        const saldoLoginPrompt = document.getElementById('saldoLoginPrompt');
+        const btnSaldoLoginPrompt = document.getElementById('btnSaldoLoginPrompt');
+        const btnOpenLoginModal = document.getElementById('btnOpenLoginModal');
+        const btnOpenRegisterModal = document.getElementById('btnOpenRegisterModal');
+        const userInfo = document.getElementById('userInfo');
+        const userNameDisplay = document.getElementById('userNameDisplay');
+        const btnLogoutHeader = document.getElementById('btnLogoutHeader');
+        const authButtons = document.getElementById('authButtons');
+        const btnShareHeader = document.getElementById('btnShareHeader');
 
         let usuarioActual = '';
         let nombreActual = '';
@@ -2872,13 +3019,19 @@
         }
 
         function mostrarDiagnostico(mensaje, tipo = 'error') {
-            diagnostico.textContent = mensaje;
-            diagnostico.className = 'diagnostico ' + tipo;
+            const diag = document.getElementById('swalDiagnostico');
+            if (diag) {
+                diag.textContent = mensaje;
+                diag.className = 'diagnostico ' + tipo;
+            }
         }
 
         function ocultarDiagnostico() {
-            diagnostico.className = 'diagnostico';
-            diagnostico.textContent = '';
+            const diag = document.getElementById('swalDiagnostico');
+            if (diag) {
+                diag.className = 'diagnostico';
+                diag.textContent = '';
+            }
         }
 
         function actualizarSaldoUI() { saldoUsuario.textContent = saldoActual; }
@@ -2896,25 +3049,14 @@
                 try {
                     const { email, nombre } = JSON.parse(creds);
                     if (email && nombre) {
-                        authNombre.value = nombre;
-                        authEmail.value = email;
-                        cambiarModo('login');
+                        return { email, nombre };
                     }
                 } catch (e) {
                     localStorage.removeItem('peluditos_creds');
                 }
             }
+            return null;
         }
-
-        // ================================================================
-        //  CONVERSIÓN A MINÚSCULAS
-        // ================================================================
-        authNombre.addEventListener('input', function() {
-            this.value = this.value.toLowerCase();
-        });
-        authEmail.addEventListener('input', function() {
-            this.value = this.value.toLowerCase();
-        });
 
         // ================================================================
         //  COMUNICACIÓN CON LA API
@@ -2957,156 +3099,162 @@
         }
 
         // ================================================================
-        //  AUTENTICACIÓN
+        //  MODAL DE AUTENTICACIÓN (SweetAlert)
         // ================================================================
-        function normalizarDatos(nombre, email) {
-            nombre = nombre.trim().toLowerCase();
-            email = email.trim().toLowerCase();
-            return { nombre, email };
-        }
-
-        function validarCampos(nombre, email) {
-            if (!nombre || !email || !email.includes('@')) {
-                mostrarDiagnostico('❌ Ingresa nombre y correo válido.', 'error');
-                return false;
-            }
-            return true;
-        }
-
-        function cambiarModo(modo) {
-            modoActual = modo;
+        function abrirModalLogin(modo = 'login') {
             const t = window.__t || TRANSLATIONS['es'];
-            if (modo === 'register') {
-                tabRegister.classList.add('active');
-                tabLogin.classList.remove('active');
-                formTitle.textContent = t.form_title_register;
-                btnAuthAction.textContent = t.btn_register;
-                btnAuthAction.className = 'btn-auth-action register';
-                authStatus.textContent = t.auth_status_register;
-                authStatus.style.color = '#bbb';
-            } else {
-                tabLogin.classList.add('active');
-                tabRegister.classList.remove('active');
-                formTitle.textContent = t.form_title_login;
-                btnAuthAction.textContent = t.btn_login;
-                btnAuthAction.className = 'btn-auth-action login';
-                authStatus.textContent = t.auth_status_login;
-                authStatus.style.color = '#bbb';
-            }
-            ocultarDiagnostico();
-        }
-
-        function mostrarAlertaRegistroExitoso(nombre) {
-            const t = window.__t || TRANSLATIONS['es'];
-            Swal.fire({
-                title: t.register_success_title,
-                html: `
-                    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0;">
-                        <div style="font-size:4rem;animation: bounceIcon 1.2s ease-in-out infinite;">🐾</div>
-                        <h2 style="color:#f9d976;margin:0;">${t.register_success_title}</h2>
-                        <p style="color:#ddd;font-size:1.1rem;">${t.register_success_text.replace('{name}', nombre)}</p>
-                        <div style="background:rgba(249,217,118,0.1);border-radius:40px;padding:8px 20px;border:1px solid rgba(249,217,118,0.2);">
-                            <span style="color:#f9d976;">${t.register_success_badge}</span>
-                        </div>
+            const html = `
+                <div class="auth-modal-content">
+                    <div class="auth-tabs">
+                        <button class="auth-tab ${modo === 'register' ? 'active' : ''}" id="swalTabRegister" data-mode="register">${t.register_tab}</button>
+                        <button class="auth-tab ${modo === 'login' ? 'active' : ''}" id="swalTabLogin" data-mode="login">${t.login_tab}</button>
                     </div>
-                `,
-                icon: 'success',
-                confirmButtonColor: '#f9d976',
-                confirmButtonText: '❤️ Entendido',
-                background: '#1a1f2a',
-                color: '#fff',
-                showClass: { popup: 'animate__animated animate__fadeInUp animate__faster' },
-                hideClass: { popup: 'animate__animated animate__fadeOutDown animate__faster' },
-                timer: 4000,
-                timerProgressBar: true,
-            });
-        }
-
-        function mostrarAlertaErrorLogin(mensaje) {
-            const t = window.__t || TRANSLATIONS['es'];
-            let titulo = t.login_error_title;
-            let icono = 'error';
-
-            if (mensaje.includes('correo no está registrado') || mensaje.includes('Email no encontrado')) {
-                titulo = t.login_error_email;
-                icono = 'question';
-            } else if (mensaje.includes('nombre no coincide') || mensaje.includes('Nombre incorrecto')) {
-                titulo = t.login_error_name;
-            }
+                    <div class="auth-form">
+                        <div class="form-title" id="swalFormTitle">${modo === 'register' ? t.form_title_register : t.form_title_login}</div>
+                        <input type="text" id="swalAuthNombre" class="lowercase-input" placeholder="Tu nombre *" required aria-required="true" autocomplete="name" />
+                        <input type="email" id="swalAuthEmail" class="lowercase-input" placeholder="Correo electrónico *" required aria-required="true" autocomplete="email" />
+                        <button class="btn-auth-action ${modo === 'register' ? 'register' : 'login'}" id="swalBtnAuthAction" type="button">${modo === 'register' ? t.btn_register : t.btn_login}</button>
+                    </div>
+                    <div class="status" id="swalAuthStatus">${modo === 'register' ? t.auth_status_register : t.auth_status_login}</div>
+                    <div id="swalDiagnostico" class="diagnostico"></div>
+                </div>
+            `;
 
             Swal.fire({
-                title: titulo,
-                html: `<p style="color:#ddd;font-size:1rem;">${mensaje}</p>`,
-                icon: icono,
-                confirmButtonColor: '#f9d976',
-                confirmButtonText: 'Entendido',
-                background: '#1a1f2a',
-                color: '#fff'
+                title: null,
+                html: html,
+                showConfirmButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                allowOutsideClick: true,
+                customClass: { popup: 'auth-modal' },
+                background: 'transparent',
+                backdrop: 'rgba(0,0,0,0.75)',
+                willOpen: () => {
+                    const tabReg = document.getElementById('swalTabRegister');
+                    const tabLog = document.getElementById('swalTabLogin');
+                    const formTitle = document.getElementById('swalFormTitle');
+                    const btnAction = document.getElementById('swalBtnAuthAction');
+                    const status = document.getElementById('swalAuthStatus');
+                    const diag = document.getElementById('swalDiagnostico');
+                    const inputNombre = document.getElementById('swalAuthNombre');
+                    const inputEmail = document.getElementById('swalAuthEmail');
+
+                    const creds = cargarCredencialesGuardadas();
+                    if (creds) {
+                        inputNombre.value = creds.nombre;
+                        inputEmail.value = creds.email;
+                    }
+
+                    function cambiarModoModal(modo) {
+                        const t = window.__t || TRANSLATIONS['es'];
+                        if (modo === 'register') {
+                            tabReg.classList.add('active');
+                            tabLog.classList.remove('active');
+                            formTitle.textContent = t.form_title_register;
+                            btnAction.textContent = t.btn_register;
+                            btnAction.className = 'btn-auth-action register';
+                            status.textContent = t.auth_status_register;
+                            status.style.color = '#bbb';
+                        } else {
+                            tabLog.classList.add('active');
+                            tabReg.classList.remove('active');
+                            formTitle.textContent = t.form_title_login;
+                            btnAction.textContent = t.btn_login;
+                            btnAction.className = 'btn-auth-action login';
+                            status.textContent = t.auth_status_login;
+                            status.style.color = '#bbb';
+                        }
+                        diag.className = 'diagnostico';
+                        diag.textContent = '';
+                    }
+
+                    tabReg.addEventListener('click', () => cambiarModoModal('register'));
+                    tabLog.addEventListener('click', () => cambiarModoModal('login'));
+
+                    inputNombre.addEventListener('input', function() { this.value = this.value.toLowerCase(); });
+                    inputEmail.addEventListener('input', function() { this.value = this.value.toLowerCase(); });
+
+                    btnAction.addEventListener('click', async function() {
+                        const nombre = inputNombre.value.trim();
+                        const email = inputEmail.value.trim();
+                        const modoActual = tabReg.classList.contains('active') ? 'register' : 'login';
+
+                        if (!nombre || !email || !email.includes('@')) {
+                            diag.className = 'diagnostico error';
+                            diag.textContent = '❌ Ingresa nombre y correo válido.';
+                            return;
+                        }
+
+                        if (modoActual === 'register') {
+                            await registrarNuevoUsuarioModal(email, nombre, diag);
+                        } else {
+                            await iniciarSesionModal(email, nombre, diag);
+                        }
+                    });
+
+                    inputNombre.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                            btnAction.click(); } });
+                    inputEmail.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
+                            btnAction.click(); } });
+                },
+                didClose: () => {}
             });
         }
 
-        // === INICIAR SESIÓN ===
-        async function iniciarSesion(email, nombre) {
-            const datos = normalizarDatos(nombre, email);
-            if (!validarCampos(datos.nombre, datos.email)) return;
-            mostrarLoaderConBarra();
-            try {
-                await verificarLogin(datos.email, datos.nombre);
-                const saldo = await getSaldo(datos.email);
-
-                let donacionesNube = [];
-                let creditosNube = {};
-                try { donacionesNube = await getDonacionesGlobales(); } catch (e) { console.warn(
-                        'Usando datos locales de donaciones.'); }
-                try { creditosNube = await getCreditosGlobales(); } catch (e) { console.warn(
-                        'Usando datos locales de créditos.'); }
-                if (donacionesNube.length > 0) donacionesCache = donacionesNube;
-                if (Object.keys(creditosNube).length > 0) creditosAnimales = creditosNube;
-
-                usuarioActual = datos.email;
-                nombreActual = datos.nombre;
-                saldoActual = saldo;
-                authSection.classList.add('hidden');
-                mainSection.classList.remove('hidden');
-                actualizarSaldoUI();
-                setCategoria('perros');
-                renderDonaciones();
-                authStatus.textContent = `✅ Conectado como ${datos.nombre} (${datos.email})`;
-                authStatus.style.color = '#2ecc71';
-                ocultarDiagnostico();
-                guardarEstadoLocal();
-                guardarCredencialesLocal(datos.email, datos.nombre);
-                iniciarDonadoresFicticios();
-                const t = window.__t || TRANSLATIONS['es'];
-                mostrarNotificacion(t.welcome_back.replace('{name}', datos.nombre), '👋');
-            } catch (error) {
-                console.error('Error en inicio de sesión:', error);
-                mostrarAlertaErrorLogin(error.message);
-            } finally {
-                ocultarLoader();
+        // ================================================================
+        //  REGISTRO CON MENSAJE DE ÉXITO MEJORADO
+        // ================================================================
+        async function registrarNuevoUsuarioModal(email, nombre, diag) {
+            const datos = { nombre: nombre.trim().toLowerCase(), email: email.trim().toLowerCase() };
+            if (!datos.nombre || !datos.email || !datos.email.includes('@')) {
+                diag.className = 'diagnostico error';
+                diag.textContent = '❌ Ingresa nombre y correo válido.';
+                return;
             }
-        }
-
-        // === REGISTRAR NUEVO USUARIO ===
-        async function registrarNuevoUsuario(email, nombre) {
-            const datos = normalizarDatos(nombre, email);
-            if (!validarCampos(datos.nombre, datos.email)) return;
             mostrarLoaderConBarra();
             try {
                 await registrarUsuario(datos.email, datos.nombre);
                 guardarCredencialesLocal(datos.email, datos.nombre);
-                mostrarAlertaRegistroExitoso(datos.nombre);
-                authNombre.value = '';
-                authEmail.value = '';
-                cambiarModo('login');
-                cargarCredencialesGuardadas();
-                authEmail.focus();
-                mostrarDiagnostico('✅ Registro exitoso. Inicia sesión.', 'success');
+                const t = window.__t || TRANSLATIONS['es'];
+                Swal.close();
+                Swal.fire({
+                    title: '🎉 ' + t.register_success_title,
+                    html: `
+                        <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0;">
+                            <div style="font-size:5rem;animation: bounceIcon 1.2s ease-in-out infinite;">🐾</div>
+                            <h2 style="color:#f9d976;margin:0;font-size:1.8rem;">${t.register_success_title}</h2>
+                            <p style="color:#ddd;font-size:1.1rem;text-align:center;max-width:300px;">
+                                ${t.register_success_text.replace('{name}', datos.nombre)}
+                            </p>
+                            <div style="background:linear-gradient(135deg, rgba(249,217,118,0.15), rgba(243,156,18,0.08));border-radius:60px;padding:10px 24px;border:1px solid rgba(249,217,118,0.2);">
+                                <span style="color:#f9d976;font-weight:700;">${t.register_success_badge}</span>
+                            </div>
+                            <div style="display:flex;gap:12px;margin-top:8px;">
+                                <span style="font-size:2rem;">✨</span>
+                                <span style="font-size:2rem;">🌟</span>
+                                <span style="font-size:2rem;">✨</span>
+                            </div>
+                        </div>
+                    `,
+                    icon: 'success',
+                    confirmButtonColor: '#f9d976',
+                    confirmButtonText: '❤️ ¡Iniciar sesión!',
+                    background: '#1a1f2a',
+                    color: '#fff',
+                    timer: 5000,
+                    timerProgressBar: true,
+                    showClass: { popup: 'animate__animated animate__fadeInUp animate__faster' },
+                    hideClass: { popup: 'animate__animated animate__fadeOutDown animate__faster' }
+                }).then(() => {
+                    abrirModalLogin('login');
+                });
             } catch (error) {
                 ocultarLoader();
                 const msg = error.message.toLowerCase();
                 const t = window.__t || TRANSLATIONS['es'];
                 if (msg.includes('email') || msg.includes('correo')) {
+                    Swal.close();
                     Swal.fire({
                         title: t.register_error_email,
                         html: t.register_error_email_text.replace('{email}', datos.email),
@@ -3123,25 +3271,90 @@
                         try {
                             await registrarUsuario(datos.email, nuevoNombre);
                             guardarCredencialesLocal(datos.email, nuevoNombre);
-                            mostrarAlertaRegistroExitoso(nuevoNombre);
-                            authNombre.value = '';
-                            authEmail.value = '';
-                            cambiarModo('login');
-                            cargarCredencialesGuardadas();
-                            authEmail.focus();
-                            mostrarDiagnostico('✅ Registro exitoso. Inicia sesión.', 'success');
+                            Swal.close();
+                            const t2 = window.__t || TRANSLATIONS['es'];
+                            Swal.fire({
+                                title: t2.register_success_title,
+                                html: `<p>${t2.register_success_text.replace('{name}', nuevoNombre)}</p>`,
+                                icon: 'success',
+                                confirmButtonColor: '#f9d976',
+                                confirmButtonText: '❤️ Entendido',
+                                background: '#1a1f2a',
+                                color: '#fff',
+                                timer: 3000,
+                            });
+                            setTimeout(() => abrirModalLogin('login'), 500);
                         } catch (err2) {
                             ocultarLoader();
-                            mostrarDiagnostico('❌ Error al registrar con el nuevo nombre: ' + err2.message, 'error');
+                            diag.className = 'diagnostico error';
+                            diag.textContent = '❌ Error al registrar con el nuevo nombre: ' + err2.message;
                         } finally {
                             ocultarLoader();
                         }
                     } else {
-                        mostrarDiagnostico('❌ Registro cancelado. Puedes intentar con otro nombre.', 'error');
+                        diag.className = 'diagnostico error';
+                        diag.textContent = '❌ Registro cancelado. Puedes intentar con otro nombre.';
                     }
                 } else {
-                    mostrarDiagnostico('❌ Error al registrar: ' + error.message, 'error');
+                    diag.className = 'diagnostico error';
+                    diag.textContent = '❌ Error al registrar: ' + error.message;
                 }
+            } finally {
+                ocultarLoader();
+            }
+        }
+
+        async function iniciarSesionModal(email, nombre, diag) {
+            const datos = { nombre: nombre.trim().toLowerCase(), email: email.trim().toLowerCase() };
+            if (!datos.nombre || !datos.email || !datos.email.includes('@')) {
+                diag.className = 'diagnostico error';
+                diag.textContent = '❌ Ingresa nombre y correo válido.';
+                return;
+            }
+            mostrarLoaderConBarra();
+            try {
+                await verificarLogin(datos.email, datos.nombre);
+                const saldo = await getSaldo(datos.email);
+                let donacionesNube = [];
+                let creditosNube = {};
+                try { donacionesNube = await getDonacionesGlobales(); } catch (e) { console.warn(
+                        'Usando datos locales de donaciones.'); }
+                try { creditosNube = await getCreditosGlobales(); } catch (e) { console.warn(
+                        'Usando datos locales de créditos.'); }
+                if (donacionesNube.length > 0) donacionesCache = donacionesNube;
+                if (Object.keys(creditosNube).length > 0) creditosAnimales = creditosNube;
+
+                usuarioActual = datos.email;
+                nombreActual = datos.nombre;
+                saldoActual = saldo;
+                guardarCredencialesLocal(datos.email, datos.nombre);
+                actualizarUIAfterLogin();
+                const t = window.__t || TRANSLATIONS['es'];
+                mostrarNotificacion(t.welcome_back.replace('{name}', datos.nombre), '👋');
+                Swal.close();
+                actualizarSaldoUI();
+            } catch (error) {
+                ocultarLoader();
+                const t = window.__t || TRANSLATIONS['es'];
+                let titulo = t.login_error_title;
+                let icono = 'error';
+                if (error.message.includes('correo no está registrado') || error.message.includes('Email no encontrado')) {
+                    titulo = t.login_error_email;
+                    icono = 'question';
+                } else if (error.message.includes('nombre no coincide') || error.message.includes('Nombre incorrecto')) {
+                    titulo = t.login_error_name;
+                }
+                diag.className = 'diagnostico error';
+                diag.textContent = error.message;
+                Swal.fire({
+                    title: titulo,
+                    html: `<p style="color:#ddd;font-size:1rem;">${error.message}</p>`,
+                    icon: icono,
+                    confirmButtonColor: '#f9d976',
+                    confirmButtonText: 'Entendido',
+                    background: '#1a1f2a',
+                    color: '#fff'
+                });
             } finally {
                 ocultarLoader();
             }
@@ -3173,49 +3386,47 @@
             }
         }
 
-        function logoutUsuario() {
-            if (intervaloFicticio) { clearInterval(intervaloFicticio);
-                intervaloFicticio = null; }
-            usuarioActual = '';
-            nombreActual = '';
-            authSection.classList.remove('hidden');
-            mainSection.classList.add('hidden');
-            const t = window.__t || TRANSLATIONS['es'];
-            authStatus.textContent = t.auth_status_default;
-            authStatus.style.color = '#bbb';
-            saldoActual = 0;
-            saldoUsuario.textContent = '0';
-            animalesGrid.innerHTML = '';
-            ocultarDiagnostico();
-            cargarCredencialesGuardadas();
-            if (!authNombre.value && !authEmail.value) {
-                cambiarModo('register');
-            }
+        // ================================================================
+        //  ACTUALIZAR UI DESPUÉS DE LOGIN
+        // ================================================================
+        function actualizarUIAfterLogin() {
+            authButtons.style.display = 'none';
+            userInfo.style.display = 'flex';
+            userNameDisplay.textContent = nombreActual;
+
+            saldoInfo.style.display = 'flex';
+            saldoLoginPrompt.style.display = 'none';
+
+            actualizarSaldoUI();
         }
 
         // ================================================================
-        //  EVENTOS DE AUTENTICACIÓN
+        //  CERRAR SESIÓN (sin borrar animales ni donaciones)
         // ================================================================
-        tabRegister.addEventListener('click', () => cambiarModo('register'));
-        tabLogin.addEventListener('click', () => cambiarModo('login'));
+        function logoutUsuario() {
+            usuarioActual = '';
+            nombreActual = '';
+            saldoActual = 0;
+            saldoUsuario.textContent = '0';
 
-        btnAuthAction.addEventListener('click', () => {
-            const nombre = authNombre.value;
-            const email = authEmail.value;
-            if (modoActual === 'register') {
-                registrarNuevoUsuario(email, nombre);
-            } else {
-                iniciarSesion(email, nombre);
-            }
-        });
+            authButtons.style.display = 'flex';
+            userInfo.style.display = 'none';
+            saldoInfo.style.display = 'none';
+            saldoLoginPrompt.style.display = 'flex';
 
-        authNombre.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
-                btnAuthAction.click(); } });
-        authEmail.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault();
-                btnAuthAction.click(); } });
+            const t = window.__t || TRANSLATIONS['es'];
+            mostrarNotificacion('👋 Sesión cerrada', '🔒');
+        }
 
+        // ================================================================
+        //  EVENTOS DE AUTENTICACIÓN Y COMPARTIR
+        // ================================================================
+        btnOpenLoginModal.addEventListener('click', () => abrirModalLogin('login'));
+        btnOpenRegisterModal.addEventListener('click', () => abrirModalLogin('register'));
+        btnSaldoLoginPrompt.addEventListener('click', () => abrirModalLogin('login'));
+        btnLogoutHeader.addEventListener('click', logoutUsuario);
         btnLogout.addEventListener('click', logoutUsuario);
-        btnCompartirLogin.addEventListener('click', compartirNativo);
+        btnShareHeader.addEventListener('click', compartirNativo);
 
         // ================================================================
         //  COMPRA Y MÉTODOS DE PAGO
@@ -3225,14 +3436,7 @@
             const isCol = window.__isColombia || (userCountry === 'CO');
 
             if (!usuarioActual) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: t.login_first,
-                    text: t.login_first_text,
-                    confirmButtonColor: '#6dd5ed',
-                    background: '#1a1f2a',
-                    color: '#fff'
-                });
+                mostrarMensajeLoginParaDonar();
                 return;
             }
 
@@ -3319,7 +3523,6 @@
         }
         btnComprar.addEventListener('click', comprarHuesitos);
 
-        // Copiar Nequi
         btnNequiCopy.addEventListener('click', async () => {
             const t = window.__t || TRANSLATIONS['es'];
             try {
@@ -3352,7 +3555,6 @@
             }
         });
 
-        // Copiar Zelle
         btnZelleCopy.addEventListener('click', async () => {
             const t = window.__t || TRANSLATIONS['es'];
             try {
@@ -3387,7 +3589,10 @@
 
         btnRefresh.addEventListener('click', async () => {
             const t = window.__t || TRANSLATIONS['es'];
-            if (!usuarioActual) return;
+            if (!usuarioActual) {
+                mostrarMensajeLoginParaDonar();
+                return;
+            }
             Swal.fire({
                 title: '🔄 Consultando saldo...',
                 html: '<div class="spinner" style="width:40px;height:40px;border:4px solid rgba(249,217,118,0.2);border-top-color:#f9d976;border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto;"></div>',
@@ -3440,6 +3645,44 @@
         });
 
         // ================================================================
+        //  MENSAJE PARA DONAR SIN LOGIN (BONITO Y ANIMADO)
+        // ================================================================
+        function mostrarMensajeLoginParaDonar() {
+            const t = window.__t || TRANSLATIONS['es'];
+            Swal.fire({
+                title: t.donate_login_title,
+                html: `
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0;">
+                        <div style="font-size:5rem;animation: bounceIcon 1.2s ease-in-out infinite;">🐾</div>
+                        <p style="font-size:1.1rem;color:#e8e8e8;line-height:1.6;text-align:center;">
+                            ${t.donate_login_message}
+                        </p>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+                            <button class="btn-auth-action register" style="padding:14px 28px;font-size:1rem;border-radius:60px;background:linear-gradient(135deg,#f9d976,#f39c12);color:#0b0e14;border:none;font-weight:700;cursor:pointer;transition:0.25s;box-shadow:0 4px 16px rgba(243,156,18,0.3);" id="swalDonateLoginBtn">${t.donate_login_btn}</button>
+                            <button class="btn-auth-action" style="padding:14px 28px;font-size:1rem;border-radius:60px;background:rgba(255,255,255,0.08);color:#ccc;border:1px solid rgba(255,255,255,0.1);font-weight:600;cursor:pointer;transition:0.25s;" id="swalDonateCancelBtn">${t.buy_cancel}</button>
+                        </div>
+                    </div>
+                `,
+                showConfirmButton: false,
+                showCancelButton: false,
+                focusConfirm: false,
+                allowOutsideClick: true,
+                background: '#1a1f2a',
+                color: '#fff',
+                customClass: { popup: 'auth-modal' },
+                didOpen: () => {
+                    document.getElementById('swalDonateLoginBtn').addEventListener('click', () => {
+                        Swal.close();
+                        abrirModalLogin('login');
+                    });
+                    document.getElementById('swalDonateCancelBtn').addEventListener('click', () => {
+                        Swal.close();
+                    });
+                }
+            });
+        }
+
+        // ================================================================
         //  MOSTRAR HISTORIA COMPLETA
         // ================================================================
         function mostrarHistoria(animal, imagenSrc) {
@@ -3467,14 +3710,7 @@
         async function donarCredito(animalId, animalNombre) {
             const t = window.__t || TRANSLATIONS['es'];
             if (!usuarioActual) {
-                Swal.fire({
-                    icon: 'warning',
-                    title: t.login_first,
-                    text: t.login_first_text,
-                    confirmButtonColor: '#6dd5ed',
-                    background: '#1a1f2a',
-                    color: '#fff'
-                });
+                mostrarMensajeLoginParaDonar();
                 return;
             }
             const { value: cantidad } = await Swal.fire({
@@ -3552,7 +3788,7 @@
         window.donarCredito = donarCredito;
 
         // ================================================================
-        //  DONADORES FICTICIOS
+        //  DONADORES FICTICIOS (se inician siempre)
         // ================================================================
         const NOMBRES_FICTICIOS = [
             'Jorge Ramírez', 'Claudia Suárez', 'Miguel Torres', 'Patricia Díaz',
@@ -3706,10 +3942,22 @@
                 if (!window.__t) aplicarLocalizacion();
             });
 
-            cargarCredencialesGuardadas();
-            if (!authNombre.value && !authEmail.value) {
-                cambiarModo('register');
-            }
+            try {
+                const donacionesNube = await getDonacionesGlobales();
+                if (donacionesNube.length > 0) donacionesCache = donacionesNube;
+                const creditosNube = await getCreditosGlobales();
+                if (Object.keys(creditosNube).length > 0) creditosAnimales = creditosNube;
+                guardarEstadoLocal();
+            } catch (e) { console.warn('Usando datos locales iniciales'); }
+
+            setCategoria('perros');
+            renderDonaciones();
+            iniciarDonadoresFicticios();
+
+            authButtons.style.display = 'flex';
+            userInfo.style.display = 'none';
+            saldoInfo.style.display = 'none';
+            saldoLoginPrompt.style.display = 'flex';
 
             setTimeout(() => {
                 if (!window.__t) {
@@ -3717,7 +3965,7 @@
                 }
             }, 2500);
 
-            console.log('🐾 Sistema completo: registro/login, precios por país, Nequi y Zelle.');
+            console.log('🐾 Sistema completo: registro/login manual, precios por país, Nequi y Zelle.');
             console.log('💜 Nequi: 3107926421');
             console.log('💙 Zelle: 2408390816');
         })();
