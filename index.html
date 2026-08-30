@@ -786,7 +786,7 @@
             background: rgba(255, 255, 255, 0.03);
             border-radius: 60px;
             padding: 10px 20px;
-            margin: 18px 0 24px;
+            margin: 18px 0 8px;
             border: 1px solid rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(4px);
         }
@@ -844,7 +844,7 @@
             font-size: 1.4rem;
         }
 
-        /* ====== GRUPO DE BOTONES ====== */
+        /* ====== GRUPO DE BOTONES (sesión) ====== */
         .btn-group {
             display: flex;
             flex-wrap: wrap;
@@ -871,7 +871,66 @@
             box-shadow: 0 4px 20px rgba(46, 204, 113, 0.4);
         }
 
-        /* === ESTILOS NEQUI === */
+        .btn-refresh {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #ccc;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-refresh:hover {
+            background: rgba(255, 255, 255, 0.10);
+            color: #fff;
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #ccc;
+            padding: 8px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background: rgba(255, 255, 255, 0.10);
+            color: #ff6b6b;
+            border-color: rgba(255, 107, 107, 0.2);
+        }
+
+        /* ====== MÉTODOS DE PAGO (SIEMPRE VISIBLES) ====== */
+        .metodos-pago {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px 16px;
+            margin: 8px 0 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 60px;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(4px);
+        }
+
+        .metodos-pago .titulo-metodos {
+            color: #aaa;
+            font-weight: 600;
+            margin-right: 4px;
+            font-size: 0.95rem;
+        }
+
+        /* ====== BOTONES NEQUI Y ZELLE (ESTILOS BASE) ====== */
         .btn-nequi-copy {
             background: #5B2D8E;
             color: #fff;
@@ -910,7 +969,6 @@
             flex-shrink: 0;
         }
 
-        /* === ESTILOS ZELLE === */
         .btn-zelle-copy {
             background: #0066CC;
             color: #fff;
@@ -973,7 +1031,6 @@
             font-weight: 600;
             letter-spacing: 0.5px;
         }
-
         .btn-nequi-copy .label {
             color: #c4a7e8;
         }
@@ -1006,43 +1063,6 @@
         .btn-zelle-copy .copy-icon {
             font-size: 1rem;
             opacity: 0.8;
-        }
-
-        .btn-refresh {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #ccc;
-            padding: 8px 18px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-refresh:hover {
-            background: rgba(255, 255, 255, 0.10);
-            color: #fff;
-        }
-
-        .btn-logout {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            color: #ccc;
-            padding: 8px 18px;
-            border-radius: 40px;
-            cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-logout:hover {
-            background: rgba(255, 255, 255, 0.10);
-            color: #ff6b6b;
-            border-color: rgba(255, 107, 107, 0.2);
         }
 
         /* ====== CATEGORÍAS ====== */
@@ -1603,6 +1623,14 @@
             .btn-group {
                 justify-content: center;
             }
+            .metodos-pago {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .metodos-pago .titulo-metodos {
+                text-align: center;
+            }
             .header {
                 flex-direction: row;
                 flex-wrap: wrap;
@@ -1795,24 +1823,6 @@
                     </div>
                     <div class="btn-group">
                         <button class="btn-comprar" id="btnComprar">➕ Comprar</button>
-                        <button class="btn-nequi-copy" id="btnNequiCopy" aria-label="Copiar número de cuenta Nequi Colombia para pagos">
-                            <span class="nequi-logo-css">N</span>
-                            <span class="nequi-info">
-                                <span class="label" id="nequiLabel">Cuenta de pago</span>
-                                <span class="subtitulo-nequi">Nequi Colombia</span>
-                            </span>
-                            <span class="num">3107926421</span>
-                            <span class="copy-icon">📋</span>
-                        </button>
-                        <button class="btn-zelle-copy" id="btnZelleCopy" aria-label="Copiar número de cuenta Zelle para pagos">
-                            <span class="zelle-logo-css">Z</span>
-                            <span class="zelle-info">
-                                <span class="label" id="zelleLabel">Cuenta de pago</span>
-                                <span class="subtitulo-zelle">Zelle (USA)</span>
-                            </span>
-                            <span class="num">2408390816</span>
-                            <span class="copy-icon">📋</span>
-                        </button>
                         <button class="btn-refresh" id="btnRefresh">🔄 Actualizar</button>
                         <button class="btn-logout" id="btnLogout">Cerrar</button>
                     </div>
@@ -1824,6 +1834,29 @@
                         <span class="icon">🔑</span> Iniciar sesión
                     </button>
                 </div>
+            </div>
+
+            <!-- ====== MÉTODOS DE PAGO (SIEMPRE VISIBLES) ====== -->
+            <div class="metodos-pago">
+                <span class="titulo-metodos">📱 Cuentas para consignar:</span>
+                <button class="btn-nequi-copy" id="btnNequiCopy" aria-label="Copiar número de cuenta Nequi Colombia para pagos">
+                    <span class="nequi-logo-css">N</span>
+                    <span class="nequi-info">
+                        <span class="label" id="nequiLabel">Cuenta de pago</span>
+                        <span class="subtitulo-nequi">Nequi Colombia</span>
+                    </span>
+                    <span class="num">3107926421</span>
+                    <span class="copy-icon">📋</span>
+                </button>
+                <button class="btn-zelle-copy" id="btnZelleCopy" aria-label="Copiar número de cuenta Zelle para pagos">
+                    <span class="zelle-logo-css">Z</span>
+                    <span class="zelle-info">
+                        <span class="label" id="zelleLabel">Cuenta de pago</span>
+                        <span class="subtitulo-zelle">Zelle (USA)</span>
+                    </span>
+                    <span class="num">2408390816</span>
+                    <span class="copy-icon">📋</span>
+                </button>
             </div>
 
             <!-- Categorías -->
